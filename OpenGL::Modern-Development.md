@@ -6,6 +6,7 @@ This page is a list of plans for development of OpenGL::Modern including the cha
 
 The current Perl OpenGL module implements bindings to the original OpenGL fixed-function rendering model.  It includes support for modern API features such as buffers and shaders by the OpenGL extension mechanism.  However, since OpenGL 3.1 the original OpenGL 1.x and 2.x functions have been deprecated and are only available in a compatibility mode which is unsupported and unsupportable for many new graphics devices such as cell phones and tablets.  In addition, the OpenGL module includes a number of sub-modules that seemed necessary at the time.  Now, it is clear that an implementation where these implicit dependencies become actual perl modules of their own will allow a cleaner implementation and allow legacy Perl OpenGL users to make use of OpenGL::Modern API features while keeping such implicit module functions available for use---at least until better options are implemented.  Here is a list of issues by module.
 
+
 ##  OpenGL::Const
 
 This provides XS bindings to the constants from OpenGL, GLU, and [Free]GLUT.  The bindings for OpenGL constants can be replaced by the corresponding implementation from OpenGL::Modern which supports OpenGL APIs from 1.x through 4.x via its use of the GLEW library to generate the bindings code.
@@ -25,4 +26,10 @@ FreeGLUT/GLUT is the baseline GUI implementation for OpenGL application developm
 These three modules are implemented in the OpenGL module to provide helper routines to manage OpenGL buffer management, computation of ModelView matrix operations, and general computation with data buffers as may be required to implement buffer and shader operations.  To support forward compatibility, I propose factoring these 3 modules into separate perl modules.  That lets OpenGL users to migrate to OpenGL::Modern while keeping the support structure from the existing OpenGL code base.
 
 For the future, it is clear that the functionality of these modules: data array objects, matrix computation, and buffer object computation are already provided by functionality in the [Perl Data Language](http://pdl.perl.org).  The architecture and implementation for a Next Generation Perl Data Language (PDL::NextGen) is underway with goals of improved modularity, better type support, and a better implementation in performance and usability.  At some point, I would expect that OpenGL::Modern users would use a module like [PDL::Tiny](https://github.com/devel-chm/PDL-Tiny) or maybe an optimized PDL::OpenGL::Compute module with actual name TBD.
+
+***
+
+# OpenGL::Modern buffer operations
+
+The current implementation of data buffers and perl bindings in OpenGL::Modern (as from the original OpenGL::Glew in [app-shadertoy](https://github.com/Corion/app-shadertoy) is in the form of a packed string representation and data type.  While this approach leads to simple coding, there are some potential problems with interoperability with other perl modules such as SDL and PDL.  While each may use a packed string representation "under the hood", it would seem to be clearer to have the buffer pointers be to some blessed object instead.  That blessed type could then implement the appropriate interface as needed.  This approach would also be completely general and flexible and could easily be extended to JIT compilation or other types of data creation and operations.
 

@@ -15,3 +15,14 @@ We need to split out the GLU and GLUT constants into OpenGL::GLU and OpenGL::GLU
 ## OpenGL::GLU
 
 The GLU library bindings need to be split into their own module.  They should have been a separate package all along.  Now that the tessellation support is in the core via tessellation shaders, it is clear that it is a separate functionality and deserves a package of its own.
+
+## OpenGL::GLUT
+
+FreeGLUT/GLUT is the baseline GUI implementation for OpenGL application development.  It was included in the Perl OpenGL module to provide symmetric support for Windows, Unix, and MacOS X platforms and simplify development.  However, GLUT is still a GUI and not a requirement for OpenGL development.  Perl OpenGL essentially forces a GLUT/FreeGLUT install as part of the OpenGL bindings.  There are many other GUI libraries and toolkits that can use OpenGL for graphics.  The implementation of the bindings is simplified by removing GUI specifics from OpenGL and placing them into their own package.
+
+## OpenGL::Array, OpenGL::Matrix, and OpenGL::RPN
+
+These three modules are implemented in the OpenGL module to provide helper routines to manage OpenGL buffer management, computation of ModelView matrix operations, and general computation with data buffers as may be required to implement buffer and shader operations.  To support forward compatibility, I propose factoring these 3 modules into separate perl modules.  That lets OpenGL users to migrate to OpenGL::Modern while keeping the support structure from the existing OpenGL code base.
+
+For the future, it is clear that the functionality of these modules: data array objects, matrix computation, and buffer object computation are already provided by functionality in the [Perl Data Language](http://pdl.perl.org).  The architecture and implementation for a Next Generation Perl Data Language (PDL::NextGen) is underway with goals of improved modularity, better type support, and a better implementation in performance and usability.  At some point, I would expect that OpenGL::Modern users would use a module like [PDL::Tiny](https://github.com/devel-chm/PDL-Tiny) or maybe an optimized PDL::OpenGL::Compute module with actual name TBD.
+

@@ -44,3 +44,11 @@ With support for so called "modern opengl" (i.e. OpenGL API versions 3.1 and hig
 ## Truetype Font Support
 
 As GLFW does not include font support, I propose implementing bindings to some type of text rendering library to enable users transitioning from GLUT to GLFW.  One possibility is the [FTGL library](https://sourceforge.net/projects/ftgl/) but there may be other possibilities.  The idea is that there be an easy way to display text in their OpenGL applications.
+
+***
+
+# Perl Portability Questions
+
+## use feature 'signatures'
+
+OpenGL4.pm and other files use the experimental perl 'signatures' feature and appear to have support for older perl versions through the use of the Filter::signatures source filter.  Is the use of signatures actually required for the implementation or is it mainly a convenience to simplify writing subs?  If the use is not structural to the bindings, it would reduce the number of dependencies for the OpenGL::Modern bindings which could simplify the use and testing of the module.

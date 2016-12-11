@@ -45,6 +45,8 @@ The OpenGL module implemented the 1.x-2.x bindings with separate functions for e
 
 For the OpenGL::Modern bindings, I believe that the base perl subs can be implemented efficiently enough that the general user will not need to use function specializations for C pointers, SDL buffers, PDL data, or common perl-ish usages as was done in the OpenGL module implementation.
 
+## OpenGL::Texture, OpenGL::Shader::OpenGL4 and OpenGL::Shader
+
 
 
 ***

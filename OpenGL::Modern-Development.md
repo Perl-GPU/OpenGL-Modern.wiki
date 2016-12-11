@@ -29,9 +29,21 @@ For the future, it is clear that the functionality of these modules: data array 
 
 ***
 
-# OpenGL::Modern buffer operations
+# OpenGL::Modern
 
-The current implementation of data buffers and perl bindings in OpenGL::Modern (as from the original OpenGL::Glew in [app-shadertoy](https://github.com/Corion/app-shadertoy) is in the form of a packed string representation and data type.  While this approach leads to simple coding, there are some potential problems with interoperability with other perl modules such as SDL and PDL.  While each may use a packed string representation "under the hood", it would seem to be clearer to have the buffer pointers be to some blessed object instead.  That blessed type could then implement the appropriate interface as needed.  This approach would also be completely general and flexible and could easily be extended to JIT compilation or other types of data creation and operations.
+## Buffer operations
+
+The current implementation of data buffers and perl bindings in OpenGL::Modern (as from the original OpenGL::Glew in [app-shadertoy](https://github.com/Corion/app-shadertoy) is in the form of a packed string representation and data type.  While this approach leads to simple coding, there are some potential problems with interoperability with other perl modules such as SDL and PDL.
+
+While each may use a packed string representation "under the hood", it would seem to be clearer to have the buffer pointers be to some blessed object instead.  That blessed type could then implement the appropriate interface as needed.  This approach would also be completely general and flexible and could easily be extended to JIT compilation or other types of data creation and operations.
+
+## API function naming
+
+There are a number of considerations in the perl subs of an OpenGL library binding.  The bindings should be easy to understand, well documented, efficiently implemented, and simple to use but there is no requirement that they be the same as the native C function API.  For example, there are many variants of OpenGL routines corresponding to differing input data types, and whether they are specified individually or as a vector.  From the perl level, the interpreter can know the types and number of each of the arguments so having a perl-ish binding that just "does the right thing" is appealing.  Unfortunately, such a high level "smart" implementation could be complicated to develop and verify.  It might not perform as well and the difference from the standard could lead to confusion in usage.
+
+The OpenGL module implemented the 1.x-2.x bindings with separate functions for each type of arguments.  "_p" for perl type arguments, "_c" for direct C pointers to buffers, and "_s" for packed string representation as used by libSDL perl bindings and the Perl Data Language (PDL).  This had the advantage that, aside from the "_[cps]" in the sub name, the routine names exactly matched the reference C API naming which meant existing OpenGL programmers could directly translate their code to perl.  In addition, the [on-line OpenGL documentation](https://www.opengl.org/documentation/) could be used to document the module routines with only the high level issues of _c, _p, and _s needing to be explained in the POD.
+
+
 
 ***
 

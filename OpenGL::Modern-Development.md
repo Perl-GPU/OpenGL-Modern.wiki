@@ -47,7 +47,7 @@ For the OpenGL::Modern bindings, I believe that the base perl subs can be implem
 
 ## OpenGL::Texture and OpenGL::Image
 
-These two modules appear to do similar things.  It seems reasonable to merge the two into a single module which could maintain an appropriate degree of compatibility (is 100% possible?) while supporting OpenGL::Modern APIs.  I have been unable to reach the maintainer of OpenGL::Image but maybe the new module could be OpenGL::Modern::Image or OpenGL::Modern::Texture or whatever.
+These two modules appear to do similar things.  It seems reasonable to merge the two into a single module which could maintain an appropriate degree of compatibility (is 100% possible?) while supporting OpenGL::Modern APIs.  I have been unable to reach the maintainer of OpenGL::Image but maybe the new module could be OpenGL::Modern::Image or OpenGL::Modern::Texture or whatever.  One idea that is worth maintaining from OpenGL::Image is the use of pluggable modules for different options for image support.  The basic framework would be generic but the actual implementation could be whatever is appropriate or desired.
 
 ## OpenGl::Shader::OpenGL4.pm and OpenGL::Shader
 

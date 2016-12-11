@@ -39,6 +39,8 @@ The current implementation of data buffers and perl bindings in OpenGL::Modern (
 
 ## OpenGL::GLFW bindings
 
-With support for so called "modern opengl" (i.e. OpenGL API versions 3.1 and higher which correspond to the shader-based rendering pipeline), we need to update the standard baseline GUI as well.  GLUT/FreeGLUT bindings will continue to be supported but for cross-platform support of OpenGL, EGL, and Vulkan graphics, bindings for the GLFW library are needed.  This will provide a lean, efficient, portable baseline window/context creation and basis user interaction features.
+With support for so called "modern opengl" (i.e. OpenGL API versions 3.1 and higher which correspond to the shader-based rendering pipeline), we need to update the standard baseline GUI as well.  GLUT/FreeGLUT bindings will continue to be supported but for cross-platform support of OpenGL, EGL, and Vulkan graphics, bindings for the [GLFW library](http://www.glfw.org/) are needed.  This will provide a lean, efficient, portable baseline window/context creation and basis user interaction features.
 
-## 
+## Truetype Font Support
+
+As GLFW does not include font support, I propose implementing bindings to some type of text rendering library to enable users transitioning from GLUT to GLFW.  One possibility is the [FTGL library](https://sourceforge.net/projects/ftgl/) but there may be other possibilities.  The idea is that there be an easy way to display text in their OpenGL applications.

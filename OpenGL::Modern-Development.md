@@ -33,3 +33,12 @@ For the future, it is clear that the functionality of these modules: data array 
 
 The current implementation of data buffers and perl bindings in OpenGL::Modern (as from the original OpenGL::Glew in [app-shadertoy](https://github.com/Corion/app-shadertoy) is in the form of a packed string representation and data type.  While this approach leads to simple coding, there are some potential problems with interoperability with other perl modules such as SDL and PDL.  While each may use a packed string representation "under the hood", it would seem to be clearer to have the buffer pointers be to some blessed object instead.  That blessed type could then implement the appropriate interface as needed.  This approach would also be completely general and flexible and could easily be extended to JIT compilation or other types of data creation and operations.
 
+***
+
+# Update to baseline GUI from GLUT to GLFW
+
+## OpenGL::GLFW bindings
+
+With support for so called "modern opengl" (i.e. OpenGL API versions 3.1 and higher which correspond to the shader-based rendering pipeline), we need to update the standard baseline GUI as well.  GLUT/FreeGLUT bindings will continue to be supported but for cross-platform support of OpenGL, EGL, and Vulkan graphics, bindings for the GLFW library are needed.  This will provide a lean, efficient, portable baseline window/context creation and basis user interaction features.
+
+## 

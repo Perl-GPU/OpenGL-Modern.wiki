@@ -45,7 +45,13 @@ The OpenGL module implemented the 1.x-2.x bindings with separate functions for e
 
 For the OpenGL::Modern bindings, I believe that the base perl subs can be implemented efficiently enough that the general user will not need to use function specializations for C pointers, SDL buffers, PDL data, or common perl-ish usages as was done in the OpenGL module implementation.
 
-## OpenGL::Texture, OpenGL::Shader::OpenGL4 and OpenGL::Shader
+## OpenGL::Texture and OpenGL::Image
+
+These two modules appear to do similar things.  It seems reasonable to merge the two into a single module which could maintain an appropriate degree of compatibility (is 100% possible?) while supporting OpenGL::Modern APIs.  I have been unable to reach the maintainer of OpenGL::Image but maybe the new module could be OpenGL::Modern::Image or OpenGL::Modern::Texture or whatever.
+
+## OpenGl::Shader::OpenGL4.pm and OpenGL::Shader
+
+This is a similar story to the above: both modules make a more friendly perl-ish interface for working with shaders.  Merging the best of both, maintaining compatibility as best possible into a new OpenGL::Modern::Shader seems like a reasonable plan.  As before, I have been unable to reach the maintainer of OpenGL::Shader for feedback or planning purposes.
 
 
 

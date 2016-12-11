@@ -31,6 +31,10 @@ For the future, it is clear that the functionality of these modules: data array 
 
 # OpenGL::Modern
 
+## Object Oriented Implementation
+
+For consistency and interoperability with current standards for Perl5 and Perl6 OO frameworks, I suggest using Moo and Moo::Role for OO rather than rolling our own implementation.  Moo has the advantage of allowing Moose-ification to use the full meta-object protocol capabilities if needed.  Moo[se] provides an OO framework which is very close to the Perl6 OO framework which might improve interoperability of Perl5 and Perl6 development and use of OpenGL::Modern and the related modules.
+
 ## Buffer operations
 
 The current implementation of data buffers and perl bindings in OpenGL::Modern (as from the original OpenGL::Glew in [app-shadertoy](https://github.com/Corion/app-shadertoy) is in the form of a packed string representation and data type.  While this approach leads to simple coding, there are some potential problems with interoperability with other perl modules such as SDL and PDL.

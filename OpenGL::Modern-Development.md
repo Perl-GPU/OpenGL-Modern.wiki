@@ -57,7 +57,9 @@ These two modules appear to do similar things.  It seems reasonable to merge the
 
 This is a similar story to the above: both modules make a more friendly perl-ish interface for working with shaders.  Merging the best of both, maintaining compatibility as best possible into a new OpenGL::Modern::Shader seems like a reasonable plan.  As before, I have been unable to reach the maintainer of OpenGL::Shader for feedback or planning purposes.
 
+## OpenGL::Modern::Types types support
 
+From the high level perl view, the details of the OpenGL types used for rendering don't matter since a value is just a perl scalar.  A buffer is just a data block of some size, etc.  However, the reality is that hardware limitations and performance requirements mean that it **does** matter what the data types are being used.  For example, a compute shader computing values in GLdouble type would take twice as much memory per element and much longer to compute.  I propose abstracting the type information into a module.  Ideally, it would be compatible with Moo[se] types.
 
 ***
 

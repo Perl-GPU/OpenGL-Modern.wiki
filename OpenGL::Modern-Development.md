@@ -23,9 +23,9 @@ FreeGLUT/GLUT is the baseline GUI implementation for OpenGL application developm
 
 ## OpenGL::Array, OpenGL::Matrix, and OpenGL::RPN
 
-These three modules are implemented in the OpenGL module to provide helper routines to manage OpenGL buffer management, computation of ModelView matrix operations, and general computation with data buffers as may be required to implement buffer and shader operations.  To support forward compatibility, I propose factoring these 3 modules into separate perl modules.  That lets OpenGL users to migrate to OpenGL::Modern while keeping the support structure from the existing OpenGL code base.
+These three modules are implemented in the OpenGL module to provide helper routines to manage OpenGL buffer management, computation of ModelView matrix operations, and general computation with data buffers as may be required to implement buffer and shader operations.  To support forward compatibility, I propose factoring these 3 modules into separate perl modules.  That lets OpenGL users migrate to OpenGL::Modern while keeping the support structure from the existing OpenGL code base.
 
-For the future, it is clear that the functionality of these modules: data array objects, matrix computation, and buffer object computation are already provided by functionality in the [Perl Data Language](http://pdl.perl.org).  The architecture and implementation for a Next Generation Perl Data Language (PDL::NextGen) is underway with goals of improved modularity, better type support, and a better implementation in performance and usability.  At some point, I would expect that OpenGL::Modern users would use a module like [PDL::Tiny](https://github.com/devel-chm/PDL-Tiny) or maybe an optimized PDL::OpenGL::Compute module with actual name TBD.
+For the future, it is clear that the functionality of these modules: data array objects, matrix computation, and buffer object computation are already provided by functionality in the [Perl Data Language](http://pdl.perl.org).  The architecture and implementation for a Next Generation Perl Data Language (PDL::NG) is underway with goals of improved modularity, better type support, and a better implementation in performance and usability.  At some point, I would expect that OpenGL::Modern users would use a module like [PDL::Tiny](https://github.com/devel-chm/PDL-Tiny) or maybe an optimized PDL::OpenGL::Compute module with actual name TBD.
 
 ***
 
@@ -55,11 +55,11 @@ These two modules appear to do similar things.  It seems reasonable to merge the
 
 ## OpenGl::Shader::OpenGL4.pm and OpenGL::Shader
 
-This is a similar story to the above: both modules make a more friendly perl-ish interface for working with shaders.  Merging the best of both, maintaining compatibility as best possible into a new OpenGL::Modern::Shader seems like a reasonable plan.  As before, I have been unable to reach the maintainer of OpenGL::Shader for feedback or planning purposes.
+This is a similar story to the above: both modules make a more friendly perl-ish interface for working with shaders.  Merging the best of both, maintaining compatibility as best possible into a new OpenGL::Modern::Shader seems like a reasonable plan.  As above, I have been unable to reach the maintainer of OpenGL::Shader for feedback or planning purposes.
 
 ## OpenGL::Modern::Types types support
 
-From the high level perl view, the details of the OpenGL types used for rendering don't matter since a value is just a perl scalar.  A buffer is just a data block of some size, etc.  However, the reality is that hardware limitations and performance requirements mean that it **does** matter what the data types are being used.  For example, a compute shader computing values in GLdouble type would take twice as much memory per element and much longer to compute.  I propose abstracting the type information into a module.  Ideally, it would be compatible with Moo[se] types.
+From the high level perl view, the details of the OpenGL types used for rendering don't matter since a value is just a perl scalar.  A buffer is just a data block of some size, etc.  However, the reality is that hardware limitations and performance requirements mean that it **does** matter what data types are being used.  For example, a compute shader computing values in GLdouble type would take twice as much memory per element and much longer to compute than one useing GLfloat values.  I propose abstracting the type information into a module.  Ideally, it would be compatible with Moo[se] types.
 
 ***
 

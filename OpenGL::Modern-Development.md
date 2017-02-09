@@ -11,7 +11,7 @@ The current Perl OpenGL module implements bindings to the original OpenGL fixed-
 
 This provides XS bindings to the constants from OpenGL, GLU, and [Free]GLUT.  The bindings for OpenGL constants can be replaced by the corresponding implementation from OpenGL::Modern which supports OpenGL APIs from 1.x through 4.x via its use of the GLEW library to generate the bindings code.
 
-We need to split out the GLU and GLUT constants into OpenGL::GLU and OpenGL::GLUT (or OpenGL::GLU::Const and OpenGL::GLUT::Const) respectively.  Another idea was to use the perl constant pragma which should allow the perl interpreter to optimize the constants away.  I'm not sure this is reasonable since I don't know what happens to the unused constant values on compile...do they stay around leading larger executables or is the memory returned to the system keeping the perl runtime size small and lean?
+We need to split out the GLU and GLUT constants into OpenGL::GLU and OpenGL::GLUT.
 
 ## OpenGL::GLU
 
@@ -21,9 +21,13 @@ The GLU library bindings need to be split into their own module.  They should ha
 
 FreeGLUT/GLUT is the baseline GUI implementation for OpenGL application development.  It was included in the Perl OpenGL module to provide symmetric support for Windows, Unix, and MacOS X platforms and simplify development.  However, GLUT is still a GUI and not a requirement for OpenGL development.  Perl OpenGL essentially forces a GLUT/FreeGLUT install as part of the OpenGL bindings.  There are many other GUI libraries and toolkits that can use OpenGL for graphics.  The implementation of the bindings is simplified by removing GUI specifics from OpenGL and placing them into their own package.
 
+NOTE: We'll need to address the issues of getting a FreeGLUT install.  I think it is finally time to get Alien::GLUT and Alien::FreeGLUT running.
+
 ## OpenGL::Array, OpenGL::Matrix, and OpenGL::RPN
 
-These three modules are implemented in the OpenGL module to provide helper routines to manage OpenGL buffer management, computation of ModelView matrix operations, and general computation with data buffers as may be required to implement buffer and shader operations.  To support forward compatibility, I propose factoring these 3 modules into separate perl modules.  That lets OpenGL users migrate to OpenGL::Modern while keeping the support structure from the existing OpenGL code base.
+These three modules are implemented in the OpenGL module to provide helper routines to manage OpenGL buffer management, computation of ModelView matrix operations, and general computation with data buffers as may be required to implement buffer and shader operations.  
+
+To support forward compatibility, we will refactor these 3 modules into their own perl packages.  That lets OpenGL users migrate to OpenGL::Modern while keeping the support structure from the existing OpenGL code base with the already implemented functionality.
 
 For the future, it is clear that the functionality of these modules: data array objects, matrix computation, and buffer object computation are already provided by functionality in the [Perl Data Language](http://pdl.perl.org).  The architecture and implementation for a Next Generation Perl Data Language (PDL::NG) is underway with goals of improved modularity, better type support, and a better implementation in performance and usability.  At some point, I would expect that OpenGL::Modern users would use a module like [PDL::Tiny](https://github.com/devel-chm/PDL-Tiny) or maybe an optimized PDL::OpenGL::Compute module with actual name TBD.
 
@@ -72,11 +76,3 @@ With support for so called "modern opengl" (i.e. OpenGL API versions 3.1 and hig
 ## Truetype Font Support
 
 As GLFW does not include font support, I propose implementing bindings to some type of text rendering library to enable users transitioning from GLUT to GLFW.  One possibility is the [FTGL library](https://sourceforge.net/projects/ftgl/) but there may be other possibilities.  The idea is that there be an easy way to display text in their OpenGL applications.
-
-***
-
-# Perl Portability Questions
-
-## use feature 'signatures'
-
-OpenGL4.pm and other files use the experimental perl 'signatures' feature and appear to have support for older perl versions through the use of the Filter::signatures source filter.  Is the use of signatures actually required for the implementation or is it mainly a convenience to simplify writing subs?  If the use is not structural to the bindings, it would reduce the number of dependencies for the OpenGL::Modern bindings which could simplify the use and testing of the module.

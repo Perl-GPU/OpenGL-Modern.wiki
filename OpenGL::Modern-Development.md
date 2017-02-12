@@ -15,7 +15,8 @@ We need to split out the GLU and GLUT constants into OpenGL::GLU and OpenGL::GLU
 
 ## OpenGL::GLU
 
-The GLU library bindings need to be split into their own module.  They should have been a separate package all along.  Now that the tessellation support is in the core via tessellation shaders, it is clear that it is a separate functionality and deserves a package of its own.
+The GLU library bindings have been released as their own package.
+CHM/OpenGL-GLU-0.01.tar.gz was released to CPAN on 12-Feb-2017.
 
 ## OpenGL::GLUT
 

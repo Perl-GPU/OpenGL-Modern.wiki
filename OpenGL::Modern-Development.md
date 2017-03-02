@@ -27,7 +27,7 @@ for use---at least until better options are implemented. Here is
 a list of issues by module.
 
 
-##  OpenGL Constants
+##  OpenGL Constants (done)
 
 The original OpenGL module XS bindings to the constants from
 OpenGL, GLU, and [Free]GLUT. To simplify things, we'll split the
@@ -42,6 +42,10 @@ The GLU library bindings have been released as their own package.
 CHM/OpenGL-GLU-0.01.tar.gz was released to CPAN on 12-Feb-2017  .
 
 ## OpenGL::GLUT (todo)
+
+The GLUT bindings are in alpha and have been released as their
+own package.  CHM/OpenGL-GLUT-0.70_01.tar.gz was released to
+CPAN on 27-Feb-2017.
 
 FreeGLUT/GLUT is the baseline GUI implementation for OpenGL
 application development and was included in the Perl OpenGL
@@ -62,6 +66,11 @@ Alien::FreeGLUT running..
 
 ## OpenGL::Array, OpenGL::Matrix, and OpenGL::RPN (todo)
 
+The OpenGL::Array, OpenGL::Matrix and OpenGL::RPN have an
+alpha release as a stand-alone OpenGL::Array package.
+CHM/OpenGL-Array-0.70_01.tar.gz was released to CPAN on
+02-Mar-2017.
+
 These three modules are implemented in the OpenGL module to
 provide helper routines to manage OpenGL buffer management,
 computation of ModelView matrix operations, and general
@@ -69,7 +78,7 @@ computation with data buffers as may be required to implement
 buffer and shader operations.
 
 To support backwards compatibility, we will refactor these 3
-modules into their own perl packages. That lets OpenGL users
+modules into their own perl package. That lets OpenGL users
 migrate to OpenGL::Modern while keeping the support structure
 from the existing OpenGL code base with the already implemented
 functionality.

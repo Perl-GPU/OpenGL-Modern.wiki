@@ -39,13 +39,12 @@ the corresponding OpenGL::GLU and OpenGL::GLUT packages.
 ## OpenGL::GLU (done)
 
 The GLU library bindings have been released as their own package.
-CHM/OpenGL-GLU-0.01.tar.gz was released to CPAN on 12-Feb-2017  .
+CHM/OpenGL-GLU-0.03.tar.gz was released to CPAN on 04-Mar-2017  .
 
-## OpenGL::GLUT (todo)
+## OpenGL::GLUT (done)
 
-The GLUT bindings are in alpha and have been released as their
-own package.  CHM/OpenGL-GLUT-0.70_01.tar.gz was released to
-CPAN on 27-Feb-2017.
+The GLUT bindings have been released as their own package.
+CHM/OpenGL-GLUT-0.71.tar.gz was released to CPAN on 03-Mar-2017.
 
 FreeGLUT/GLUT is the baseline GUI implementation for OpenGL
 application development and was included in the Perl OpenGL
@@ -64,12 +63,12 @@ NOTE: We'll need to address the issues of getting a
 FreeGLUT install. I think it is time to get Alien::GLUT and
 Alien::FreeGLUT running..
 
-## OpenGL::Array, OpenGL::Matrix, and OpenGL::RPN (todo)
+## OpenGL::Array including OpenGL::Matrix and OpenGL::RPN (done)
 
-The OpenGL::Array, OpenGL::Matrix and OpenGL::RPN have an
-alpha release as a stand-alone OpenGL::Array package.
-CHM/OpenGL-Array-0.70_01.tar.gz was released to CPAN on
-02-Mar-2017.
+The OpenGL::Array (which includes both OpenGL::Matrix and
+OpenGL::RPN) has been released as a stand-alone OpenGL::Array
+package.  CHM/OpenGL-Array-0.71.tar.gz was released to CPAN on
+04-Mar-2017.
 
 These three modules are implemented in the OpenGL module to
 provide helper routines to manage OpenGL buffer management,
@@ -77,7 +76,7 @@ computation of ModelView matrix operations, and general
 computation with data buffers as may be required to implement
 buffer and shader operations.
 
-To support backwards compatibility, we will refactor these 3
+To support backwards compatibility, we have refactored these 3
 modules into their own perl package. That lets OpenGL users
 migrate to OpenGL::Modern while keeping the support structure
 from the existing OpenGL code base with the already implemented
@@ -108,12 +107,11 @@ For consistency and interoperability with current standards for
 Perl5 and Perl6 OO frameworks, I suggest using Moo and Moo::Role
 for OO rather than rolling our own implementation.
 
-Moo has the
-advantage of allowing Moose-ification to use the full meta-object
-protocol capabilities if needed. Moo[se] provides an OO framework
-which is very close to the Perl6 OO framework which might improve
-interoperability of Perl5 and Perl6 development and use of
-OpenGL::Modern and the related modules.
+Moo has the advantage of allowing Moose-ification to use the
+full meta-object protocol capabilities if needed. Moo[se]
+provides an OO framework which is very close to the Perl6 OO
+framework which might improve interoperability of Perl5 and
+Perl6 development and use of OpenGL::Modern and the related modules.
 
 Roles offer a cleaner way to handle cross-cutting functionality
 with which to simplify the implementation.  For example, rather
@@ -122,6 +120,45 @@ have a Data::Arrray::OpenGL role.  Any module desiring to interface
 with the OpenGL::Modern bindings, would just apply or implement
 the role.  This would put OpenGL::Array, PDL, SDL buffers,.. all
 on the same footing.
+
+One concern that has been expressed regarding the use of an
+OO approach is that the cost of the perl-side work will increase
+the latency for OpenGL API calls and hurt the performance.  One
+possible optimization would be to implement a stub routine in the
+role and then use an around method modifier to implement the
+per-class support for the bindings.  With some introspection via
+MOP we should be able to replace a general around method that
+doesn't call the wrapped routine (more like an override MM).
+
+The around/override method would be responsible for providing
+a data structure that could be accessed from the C/XS level to
+retrieve the parameters needed for the OpenGL API calls thus
+replacing 2-3 perl method calls by 2-3 structure values from C.
+
+Another issue for implementation of the OpenGL API routines is
+that there are many variants of each routine all with different
+argument types (i,f,d,i64,ui,...).  In addition, many of the
+routines do different things depending on the values of their
+input parameter arguments.
+
+With respect to an OO implemention, this would most directly
+map to multi-method dispatch as in the Common Lisp Object
+System (CLOS).  Investigations into using the
+[C Object System (COS)](https://github.com/CObjectSystem/COS)
+to provide multi-method dispatch at the C/XS level show promise
+for the approach:
+
+- Each OpenGL API base routine would correspond to a generic
+- Each parameter type would be implemented as a Class type
+- Input/output data would be specified by class (OpenGL::Array or PDL)
+- OpenGL API routine calls would become multi-method calls
+- COS reported performance is about 15nsec per call for multi-dispatch
+- C++ virtual method calls in the same benchmarks were comparable
+
+This suggests that by using COS for the C/XS implementation of 
+an OO OpenGL API bindings we could see performance on par with a
+simple C implementation.
+
 
 ## Buffer operations
 
@@ -132,7 +169,8 @@ implement the appropriate interface as needed. This approach
 would also be completely general and flexible and could easily be
 extended to JIT compilation or other types of data creation and
 operations.  This would allow transparent use of C::Pointers,
-Packed::String, Object references,...
+Packed::String, Object references,... which could be used in the
+above multi-method dispatch using COS.
 
 ## API function naming
 
@@ -172,11 +210,11 @@ a combination of routines that translate directly and those
 having pointer/array arguments or return values which need to be
 converted to/from perl space data structures, "\_c" routines.
 
-However, using the ideas of roles and OO discussed above,
-I believe that the base perl-ish subs can be implemented
-efficiently enough that the general user will not need to use
-function specializations for C pointers, SDL buffers, PDL data,
-or common perl-ish usages as was done in the OpenGL module
+However, using the ideas of roles and OO with multi-methods as
+discussed above, I believe that the base perl-ish subs can be
+implemented efficiently enough that the general user will not
+need to use function specializations for C pointers, SDL buffers,
+PDL data, or common perl-ish usages as was done in the OpenGL module
 implementation.
 
 ## OpenGL::Texture and OpenGL::Image
@@ -223,6 +261,9 @@ I propose abstracting the type information into a module.
 Ideally, it would be compatible with Moo[se] types. At a minimum,
 it could be implemented as a class into which the needed values
 are blessed.
+
+NOTE: The C Object System provides class properties that
+may be applicable for this at the C/XS level.
 
 ***
 
